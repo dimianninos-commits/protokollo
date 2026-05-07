@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Πρωτόκολλο</title>
+</head>
+<body>
+
+<h2>Νέο Έγγραφο</h2>
+<form action="/add" method="post">
+    Ημερομηνία: <input type="text" name="date"><br>
+    Θέμα: <input type="text" name="subject"><br>
+    Αποστολέας: <input type="text" name="sender"><br>
+    Τύπος:
+    <select name="type">
+        <option>ΕΙΣΕΡΧΟΜΕΝΟ</option>
+        <option>ΕΞΕΡΧΟΜΕΝΟ</option>
+        <option>ΕΣΩΤΕΡΙΚΟ</option>
+    </select><br>
+    <button type="submit">Καταχώρηση</button>
+</form>
+
+<h2>Λίστα Πρωτοκόλλου</h2>
+<ul>
+{% for row in data %}
+<li>{{ row }}</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
